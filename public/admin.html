@@ -132,10 +132,16 @@
           <div class="field form-full" style="border-top:1px solid var(--border); padding-top:14px; margin-top:4px;">
             <label>Active Payment Gateway Mode</label>
             <select id="setProvider">
-              <option value="demo">Demo / Sandbox Mode (Test flow without API keys)</option>
-              <option value="razorpay">Razorpay (UPI, Cards, NetBanking — Automatic Verify)</option>
-              <option value="cashfree">Cashfree Payments (UPI, Cards — Automatic Verify)</option>
+              <option value="razorpay_me">Razorpay.me Payment Link (Works immediately — verify &amp; click Mark Paid)</option>
+              <option value="razorpay">Razorpay API Keys (Automatic verify &amp; instant link unlock)</option>
+              <option value="cashfree">Cashfree Payments (Automatic verify &amp; instant link unlock)</option>
+              <option value="demo">Demo / Sandbox Mode (Testing only)</option>
             </select>
+          </div>
+
+          <div class="field form-full">
+            <label>Razorpay.me Payment Link URL</label>
+            <input type="url" id="setRzpMeUrl" placeholder="https://razorpay.me/@angadkumar4512" />
           </div>
 
           <div class="field">
@@ -222,7 +228,8 @@
         document.getElementById('setWa').value = s.owner_whatsapp || '';
         document.getElementById('setEmail').value = s.support_email || '';
         document.getElementById('setAddr').value = s.business_address || 'Munger, Bihar, India';
-        document.getElementById('setProvider').value = s.payment_provider || 'demo';
+        document.getElementById('setProvider').value = s.payment_provider || 'razorpay_me';
+        document.getElementById('setRzpMeUrl').value = s.razorpay_me_url || 'https://razorpay.me/@angadkumar4512';
         document.getElementById('setRzpKey').value = s.razorpay_key_id || '';
         document.getElementById('setRzpSecret').value = s.razorpay_key_secret || '';
         document.getElementById('setCfApp').value = s.cashfree_app_id || '';
@@ -267,7 +274,7 @@
                 <td>${esc(inv.theme)}</td>
                 <td>
                   ₹${Math.round((inv.amount_paise || 0) / 100)}<br/>
-                  <span style="color:var(--muted); font-size:11.5px;">${esc(inv.payment_provider || 'unpaid')}</span>
+                  <span style="color:var(--muted); font-size:11.5px;">${esc(inv.payment_provider || 'unpaid')}${inv.payment_id ? ` · ${esc(inv.payment_id)}` : ''}</span>
                 </td>
                 <td><span class="badge ${badgeClass}">${esc(badgeText)}</span></td>
                 <td>${inv.views_count} views · ${inv.rsvp_count} RSVPs</td>
@@ -354,6 +361,7 @@
             support_email: document.getElementById('setEmail').value,
             business_address: document.getElementById('setAddr').value,
             payment_provider: document.getElementById('setProvider').value,
+            razorpay_me_url: document.getElementById('setRzpMeUrl').value,
             razorpay_key_id: document.getElementById('setRzpKey').value,
             razorpay_key_secret: document.getElementById('setRzpSecret').value,
             cashfree_app_id: document.getElementById('setCfApp').value,

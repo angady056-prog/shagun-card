@@ -307,6 +307,61 @@
     </div>
   </div>
 
+  <!-- Razorpay.me Hosted Link Checkout Modal -->
+  <div class="modal-backdrop" id="rzpMeModal" hidden>
+    <div class="modal-box">
+      <div class="kicker" style="margin-bottom:10px;">Secured by Razorpay · UPI, GPay, PhonePe, Cards</div>
+      <h3>Complete Your Payment</h3>
+      <div style="background:var(--surface-warm); border-radius:14px; padding:14px; margin:12px 0 18px; font-size:13.5px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span>Shagun Card Luxury Invitation</span>
+          <strong id="rzpMeAmount">₹499</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px;">
+          <span>Your Custom Link</span>
+          <span id="rzpMeSlug">/i/your-link</span>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px; font-weight:700; color:var(--sage-dark); margin-bottom:8px;">STEP 1: PAY ON RAZORPAY</div>
+      <a class="btn btn-primary" id="rzpMePayLink" href="https://razorpay.me/@angadkumar4512/499" target="_blank" rel="noopener" style="width:100%; margin-bottom:18px; padding:13px 20px;">
+        Pay <span id="rzpMeBtnAmt">₹499</span> via Razorpay (UPI / Card) ↗
+      </a>
+
+      <div style="font-size:12.5px; font-weight:700; color:var(--sage-dark); margin-bottom:6px;">STEP 2: CONFIRM &amp; ACTIVATE YOUR LINK</div>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 10px;">
+        After paying on Razorpay, paste your Payment ID / UPI Ref No. below so we activate your link right away:
+      </p>
+      <div class="field" style="margin-bottom:12px;">
+        <input type="text" id="rzpMeRefInput" placeholder="e.g. pay_Q1x2... or 12-digit UPI Ref No." />
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-gold" id="submitRzpMeRefBtn">✓ Submit Payment &amp; Activate Link</button>
+        <button type="button" class="btn btn-outline" id="cancelRzpMeBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pending Activation Confirmation Modal (after Razorpay.me submission) -->
+  <div class="modal-backdrop" id="pendingModal" hidden>
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:6px;">✅</div>
+      <h3>Payment Submitted!</h3>
+      <p style="color:var(--muted); font-size:13.5px; margin:0 0 16px;">
+        Your custom wedding invitation is saved and your Payment ID has been sent to Shagun Card for quick activation (usually 2–5 minutes).
+      </p>
+      <a class="btn btn-primary" id="pendingWaNotifyBtn" href="#" target="_blank" style="width:100%; margin-bottom:12px; padding:13px 18px;">
+        📲 Tap to Ping Us on WhatsApp for Instant Activation
+      </a>
+      <div style="text-align:left; font-size:12px; font-weight:700; color:var(--muted); margin-top:8px;">YOUR RESERVED LINK (Activates right after verification)</div>
+      <div class="copy-link-row">
+        <input type="text" id="pendingInviteUrl" readonly />
+        <button type="button" class="btn btn-outline btn-sm" data-copy-target="pendingInviteUrl">Copy</button>
+      </div>
+      <a class="btn btn-outline" id="pendingPreviewBtn" href="#" target="_blank" style="width:100%; margin-top:6px;">Open Private Preview While Waiting ↗</a>
+    </div>
+  </div>
+
   <!-- Sandbox / Demo Payment Modal (shown when Razorpay/Cashfree keys not yet configured) -->
   <div class="modal-backdrop" id="demoPayModal" hidden>
     <div class="modal-box">
@@ -407,8 +462,8 @@
         document.querySelectorAll('[data-brand-mark]').forEach((el) => (el.textContent = (state.settings.brand_name || 'S').charAt(0).toUpperCase()));
         document.querySelectorAll('[data-price-label]').forEach((el) => (el.textContent = `₹${state.settings.price_inr}`));
         const gwHint = document.getElementById('gatewayHint');
-        if (state.settings.payment_provider === 'razorpay') {
-          gwHint.textContent = 'Secured by Razorpay · UPI, Cards, NetBanking';
+        if (state.settings.payment_provider === 'razorpay' || state.settings.payment_provider === 'razorpay_me') {
+          gwHint.textContent = 'Secured by Razorpay · UPI, GPay, PhonePe, Cards';
         } else if (state.settings.payment_provider === 'cashfree') {
           gwHint.textContent = 'Secured by Cashfree · UPI, Cards, NetBanking';
         } else {
@@ -777,6 +832,48 @@
       // Pay Now & Unlock Flow
       const payBtn = document.getElementById('payNowBtn');
       let activeDemoOrder = null;
+      let activeRzpMeOrder = null;
+
+      document.getElementById('cancelRzpMeBtn').addEventListener('click', () => {
+        document.getElementById('rzpMeModal').hidden = true;
+      });
+
+      document.getElementById('submitRzpMeRefBtn').addEventListener('click', async () => {
+        if (!activeRzpMeOrder) return;
+        const refVal = document.getElementById('rzpMeRefInput').value.trim();
+        if (refVal.length < 4) {
+          alert('Please complete payment on Razorpay first, then enter your Payment ID / UPI Reference number.');
+          document.getElementById('rzpMeRefInput').focus();
+          return;
+        }
+        const btn = document.getElementById('submitRzpMeRefBtn');
+        btn.disabled = true;
+        btn.textContent = 'Submitting payment proof...';
+        try {
+          const resp = await fetch('/api/payments/submit-proof', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ invitationId: state.draftId, payment_ref: refVal })
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.error || 'Could not submit reference');
+          document.getElementById('rzpMeModal').hidden = true;
+          document.getElementById('pendingInviteUrl').value = data.inviteUrl;
+          document.getElementById('pendingPreviewBtn').href = data.previewUrl;
+          const groom = document.getElementById('groomName').value.trim();
+          const bride = document.getElementById('brideName').value.trim();
+          const phone = document.getElementById('customerPhone').value.trim();
+          const ownerWa = (activeRzpMeOrder.ownerWhatsapp || '918540061778').replace(/\D/g, '');
+          const waMsg = `Hi Shagun Card! I paid ₹${Math.round(activeRzpMeOrder.amountPaise / 100)} on Razorpay.me.\nCouple: ${groom} & ${bride}\nLink: ${data.inviteUrl}\nPayment Ref: ${refVal}\nPhone: ${phone}\nPlease activate my link!`;
+          document.getElementById('pendingWaNotifyBtn').href = `https://wa.me/${ownerWa}?text=${encodeURIComponent(waMsg)}`;
+          document.getElementById('pendingModal').hidden = false;
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✓ Submit Payment & Activate Link';
+        }
+      });
 
       payBtn.addEventListener('click', async () => {
         const groomName = document.getElementById('groomName').value.trim();
@@ -874,6 +971,16 @@
             await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js');
             const cashfree = window.Cashfree({ mode: order.cashfreeEnv || 'sandbox' });
             cashfree.checkout({ paymentSessionId: order.paymentSessionId, redirectTarget: '_self' });
+          } else if (order.provider === 'razorpay_me') {
+            activeRzpMeOrder = order;
+            const rs = Math.round(order.amountPaise / 100);
+            document.getElementById('rzpMeAmount').textContent = `₹${rs}`;
+            document.getElementById('rzpMeBtnAmt').textContent = `₹${rs}`;
+            document.getElementById('rzpMeSlug').textContent = `/i/${order.slug}`;
+            document.getElementById('rzpMePayLink').href = order.paymentUrl;
+            document.getElementById('rzpMeRefInput').value = '';
+            document.getElementById('rzpMeModal').hidden = false;
+            resetPayButton();
           } else {
             // Demo / Sandbox modal
             activeDemoOrder = order;
