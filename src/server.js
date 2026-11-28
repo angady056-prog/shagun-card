@@ -369,6 +369,33 @@ async function handleApi(req, res, urlObj) {
     });
   }
 
+  // Submit Razorpay.me payment reference for owner verification
+  if (method === 'POST' && pathname === '/api/payments/submit-proof') {
+    const body = await readJsonBody(req);
+    const inv = db.prepare('SELECT * FROM invitations WHERE id = ?').get(body.invitationId);
+    if (!inv) return sendJson(res, 404, { error: 'Invitation not found' });
+    const refId = String(body.payment_ref || '').trim().slice(0, 80);
+    if (!refId || refId.length < 4) {
+      return sendJson(res, 400, { error: 'Please enter your Razorpay Payment ID or UPI Reference number.' });
+    }
+    const now = new Date().toISOString();
+    db.prepare(`
+      UPDATE invitations
+      SET payment_provider = 'razorpay_me', payment_id = ?, updated_at = ?
+      WHERE id = ?
+    `).run(refId, now, inv.id);
+    const baseUrl = getBaseUrl(req);
+    return sendJson(res, 200, {
+      success: true,
+      pendingApproval: true,
+      slug: inv.slug,
+      paymentRef: refId,
+      inviteUrl: `${baseUrl}/i/${inv.slug}`,
+      previewUrl: `${baseUrl}/i/${inv.slug}?token=${inv.manage_token}`,
+      manageUrl: `${baseUrl}/manage/${inv.slug}?token=${inv.manage_token}`
+    });
+  }
+
   // Verify payment & unlock instant shareable link
   if (method === 'POST' && pathname === '/api/payments/verify') {
     const body = await readJsonBody(req);
@@ -573,6 +600,7 @@ async function handleApi(req, res, urlObj) {
           support_email: settings.support_email,
           business_address: settings.business_address || 'Munger, Bihar, India',
           payment_provider: settings.payment_provider,
+          razorpay_me_url: settings.razorpay_me_url || 'https://razorpay.me/@angadkumar4512',
           razorpay_key_id: settings.razorpay_key_id,
           razorpay_key_secret: settings.razorpay_key_secret ? '••••••••' : '',
           cashfree_app_id: settings.cashfree_app_id,

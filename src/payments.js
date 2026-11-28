@@ -97,6 +97,20 @@ async function createPaymentOrder({ invitation, settings, baseUrl }) {
     };
   }
 
+  // Razorpay.me Hosted Payment Link Mode
+  if (provider === 'razorpay_me') {
+    const baseMe = (settings.razorpay_me_url || 'https://razorpay.me/@angadkumar4512').replace(/\/+$/, '');
+    const orderId = `rzpme_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+    return {
+      provider: 'razorpay_me',
+      orderId,
+      amountPaise,
+      currency,
+      paymentUrl: `${baseMe}/${amountRupees}`,
+      ownerWhatsapp: settings.owner_whatsapp || '918540061778'
+    };
+  }
+
   // Demo / Sandbox Checkout Mode
   const orderId = `demo_ord_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;
   return {

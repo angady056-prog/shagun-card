@@ -75,7 +75,8 @@ function initDefaultSettings() {
     owner_whatsapp: process.env.OWNER_WHATSAPP || '918540061778',
     support_email: process.env.SUPPORT_EMAIL || 'angady056@gmail.com',
     business_address: process.env.BUSINESS_ADDRESS || 'Munger, Bihar, India',
-    payment_provider: process.env.PAYMENT_PROVIDER || 'demo',
+    payment_provider: process.env.PAYMENT_PROVIDER || 'razorpay_me',
+    razorpay_me_url: process.env.RAZORPAY_ME_URL || 'https://razorpay.me/@angadkumar4512',
     razorpay_key_id: process.env.RAZORPAY_KEY_ID || '',
     razorpay_key_secret: process.env.RAZORPAY_KEY_SECRET || '',
     cashfree_app_id: process.env.CASHFREE_APP_ID || '',
@@ -116,7 +117,8 @@ function getPublicSettings() {
     support_email: s.support_email || '',
     business_address: s.business_address || 'Munger, Bihar, India',
     payment_provider: effectiveProvider,
-    configured_provider: s.payment_provider || 'demo',
+    configured_provider: s.payment_provider || 'razorpay_me',
+    razorpay_me_url: s.razorpay_me_url || 'https://razorpay.me/@angadkumar4512',
     razorpay_key_id: effectiveProvider === 'razorpay' ? s.razorpay_key_id : '',
     cashfree_env: s.cashfree_env || 'sandbox'
   };
@@ -133,6 +135,7 @@ function updateSettings(updates) {
     'support_email',
     'business_address',
     'payment_provider',
+    'razorpay_me_url',
     'razorpay_key_id',
     'razorpay_key_secret',
     'cashfree_app_id',
