@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customize Your Wedding Invitation — Shagun Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/invitation.css" />
+  <link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" data-brand-mark>S</span>
+        <span class="brand-name" data-brand-name>Shagun Card</span>
+      </a>
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a class="btn btn-outline btn-sm" href="/">← Back to Themes</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Edit / Live Preview Switcher -->
+  <div class="mobile-mode-tabs">
+    <button type="button" class="is-active" data-mobile-tab="edit">✏️ Edit Details</button>
+    <button type="button" data-mobile-tab="preview">📱 Live Preview</button>
+  </div>
+
+  <main class="builder-layout" id="builderLayout" data-mobile-view="edit">
+    <!-- LEFT: SELF-SERVE FORM -->
+    <div class="builder-form-col">
+      <!-- 1. Theme & Experience -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">1. Theme, Music &amp; Language</h2>
+            <p class="card-sub">Switch themes anytime — the live phone updates immediately.</p>
+          </div>
+        </div>
+        <div class="swatch-grid" id="themeSwatches"></div>
+        <div class="form-grid" style="margin-top:16px;">
+          <div class="field">
+            <label for="musicTrack">Background Wedding Music</label>
+            <select id="musicTrack">
+              <option value="piano-romance">Piano Romance (Built-in)</option>
+              <option value="sitar-harp">Royal Sitar &amp; Harp (Built-in)</option>
+              <option value="classical-strings">Classical Strings (Built-in)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="customAudioInput">Or Upload Your Song (MP3, optional)</label>
+            <input type="file" id="customAudioInput" accept="audio/mpeg,audio/mp3,audio/ogg,audio/wav" />
+            <div class="field-hint" id="audioStatus">Uses built-in romantic melody by default</div>
+          </div>
+          <div class="field form-full">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+              <input type="checkbox" id="bilingual" style="width:auto;" checked />
+              Enable English / हिंदी Language Toggle on Invitation
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Couple Details -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">2. Couple &amp; Family Details</h2>
+            <p class="card-sub">Displayed right after the royal curtains part open.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="groomName">Groom Name *</label>
+            <input type="text" id="groomName" value="Aryan" placeholder="e.g. Aryan" />
+          </div>
+          <div class="field">
+            <label for="brideName">Bride Name *</label>
+            <input type="text" id="brideName" value="Meera" placeholder="e.g. Meera" />
+          </div>
+          <div class="field">
+            <label for="groomParents">Groom's Parents</label>
+            <input type="text" id="groomParents" value="Son of Mr. Rajesh & Mrs. Sunita Mehta" />
+          </div>
+          <div class="field">
+            <label for="brideParents">Bride's Parents</label>
+            <input type="text" id="brideParents" value="Daughter of Mr. Vikram & Mrs. Kavita Kapoor" />
+          </div>
+          <div class="field">
+            <label for="groomBio">Groom Subtitle / Profession (Optional)</label>
+            <input type="text" id="groomBio" value="B.Tech, MBA · Product Architect" />
+          </div>
+          <div class="field">
+            <label for="brideBio">Bride Subtitle / Profession (Optional)</label>
+            <input type="text" id="brideBio" value="MBBS, MD · Pediatrician" />
+          </div>
+          <div class="field">
+            <label for="tagline">Top Headline (English)</label>
+            <input type="text" id="tagline" value="We're getting married" />
+          </div>
+          <div class="field">
+            <label for="taglineHindi">Top Headline (हिंदी)</label>
+            <input type="text" id="taglineHindi" value="शुभ विवाह निमंत्रण" />
+          </div>
+          <div class="field form-full">
+            <label for="welcomeMessage">Welcome Message</label>
+            <textarea id="welcomeMessage" rows="3">We are honored to welcome you to the Wedding ceremony of Aryan & Meera as they begin their journey together in faith and love. We thank you for being part of this blessed occasion.</textarea>
+          </div>
+          <div class="field form-full">
+            <label for="welcomeMessageHindi">Welcome Message (हिंदी, optional)</label>
+            <textarea id="welcomeMessageHindi" rows="2">आर्यन और मीरा के शुभ विवाह समारोह में आपका हार्दिक स्वागत है। उनके नए जीवन की शुरुआत में आपका स्नेह और आशीर्वाद हमारे लिए अनमोल है।</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Wedding Date & Scratch Heart -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">3. Wedding Date &amp; Scratch-to-Reveal Heart</h2>
+            <p class="card-sub">Powers the interactive glittery scratch card, Save to Calendar &amp; live countdown.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="weddingDate">Wedding Date *</label>
+            <input type="date" id="weddingDate" value="2027-02-14" />
+          </div>
+          <div class="field">
+            <label for="weddingTime">Ceremony Time *</label>
+            <input type="time" id="weddingTime" value="19:30" />
+          </div>
+          <div class="field">
+            <label for="scratchPrompt">Before Scratch Title</label>
+            <input type="text" id="scratchPrompt" value="Scratch to Reveal" />
+          </div>
+          <div class="field">
+            <label for="scratchRevealTitle">After Scratch Confetti Title</label>
+            <input type="text" id="scratchRevealTitle" value="Our forever begins" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Photo Gallery -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">4. Couple Photo Carousel (Optional)</h2>
+            <p class="card-sub">Upload up to 6 pre-wedding or engagement photos. Leave empty to use luxury botanical cards.</p>
+          </div>
+        </div>
+        <div class="field">
+          <input type="file" id="galleryUploadInput" accept="image/jpeg,image/png,image/webp" multiple />
+          <div class="field-hint" id="galleryStatus">Images are auto-optimized for fast WhatsApp loading.</div>
+        </div>
+        <div class="upload-grid" id="galleryPreviewGrid"></div>
+      </section>
+
+      <!-- 5. Program Timeline -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">5. Program Timeline</h2>
+            <p class="card-sub">Main wedding day schedule.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="addTimelineBtn">+ Add Event</button>
+        </div>
+        <div id="timelineRows"></div>
+      </section>
+
+      <!-- 6. Venue & Map -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">6. Venue &amp; Google Maps</h2>
+            <p class="card-sub">Interactive map embeds automatically from your venue address.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="venueName">Venue Name *</label>
+            <input type="text" id="venueName" value="The Royal Pavilion Gardens" />
+          </div>
+          <div class="field">
+            <label for="venueCity">City / State</label>
+            <input type="text" id="venueCity" value="Udaipur, Rajasthan" />
+          </div>
+          <div class="field form-full">
+            <label for="venueAddress">Full Address (for Map)</label>
+            <input type="text" id="venueAddress" value="Fateh Sagar Lake Road, Udaipur, Rajasthan 313001" />
+          </div>
+          <div class="field form-full">
+            <label for="mapUrl">Exact Google Maps Share Link (Optional)</label>
+            <input type="url" id="mapUrl" placeholder="https://maps.app.goo.gl/..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Pre-Wedding Events -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">7. Pre-Wedding Events (Mehendi, Haldi, Sangeet)</h2>
+            <p class="card-sub">Add all functions you want guests to attend.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="addPreEventBtn">+ Add Function</button>
+        </div>
+        <div id="preEventRows"></div>
+      </section>
+
+      <!-- 8. Dress Code, Travel, Stay & Gifts -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">8. Dress Code, Stay &amp; Blessings</h2>
+            <p class="card-sub">Leave any field blank to hide that section from your card.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="dressCodeWomen">Dress Code — Women</label>
+            <input type="text" id="dressCodeWomen" value="Elegant pastel lehengas, floral sarees, or formal ethnic attire." />
+          </div>
+          <div class="field">
+            <label for="dressCodeMen">Dress Code — Men</label>
+            <input type="text" id="dressCodeMen" value="Classic bandhgala, ivory sherwani, or tailored suits." />
+          </div>
+          <div class="field form-full">
+            <label for="transportation">Transportation / Shuttle Info</label>
+            <textarea id="transportation" rows="2">Complimentary shuttle service runs every 20 minutes from City Palace Gate starting at 5:30 PM.</textarea>
+          </div>
+          <div class="field form-full">
+            <label for="accommodation">Accommodation / Hotel Info</label>
+            <textarea id="accommodation" rows="2">Special guest rates at The Lakeview Heritage Hotel (5 min from venue). Mention code ARYANMEERA27.</textarea>
+          </div>
+          <div class="field form-full">
+            <label for="giftsNote">Gifts &amp; Blessings Note</label>
+            <textarea id="giftsNote" rows="2">Your love, blessings, and presence with us on our special day is the greatest gift we could ever ask for.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Custom Link & Contact Info -->
+      <section class="card" style="border-color: rgba(74, 93, 63, 0.35);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">9. Your Custom Link &amp; Checkout Details</h2>
+            <p class="card-sub">Choose your shareable WhatsApp URL and receive your private RSVP dashboard link right after payment.</p>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field form-full">
+            <label for="customSlug">Your Custom Invitation Link *</label>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:13px; color:var(--muted); white-space:nowrap;" id="originPrefix">/i/</span>
+              <input type="text" id="customSlug" value="aryan-and-meera" placeholder="e.g. rohit-and-priya" />
+            </div>
+            <div class="field-hint" id="slugStatus">Checking availability...</div>
+          </div>
+          <div class="field">
+            <label for="customerName">Your Full Name *</label>
+            <input type="text" id="customerName" placeholder="Who is ordering?" />
+          </div>
+          <div class="field">
+            <label for="customerPhone">WhatsApp / Mobile Number *</label>
+            <input type="tel" id="customerPhone" placeholder="10-digit mobile number" />
+          </div>
+          <div class="field">
+            <label for="customerEmail">Email Address</label>
+            <input type="email" id="customerEmail" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="rsvpWhatsapp">Receive Guest Wishes on WhatsApp (Optional)</label>
+            <input type="tel" id="rsvpWhatsapp" placeholder="e.g. 919876543210" />
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT: LIVE INTERACTIVE PHONE PREVIEW -->
+    <aside class="builder-preview-col">
+      <div class="preview-toolbar">
+        <span class="preview-badge">● LIVE INTERACTIVE PREVIEW</span>
+        <button type="button" class="btn btn-outline btn-sm" id="replayAnimBtn">↺ Replay Doors</button>
+      </div>
+      <div class="phone-shell">
+        <div class="phone-notch"></div>
+        <div class="phone-screen" id="livePhonePreview"></div>
+      </div>
+      <div class="phone-hint">Try tapping the doors, scratching the heart &amp; scrolling!</div>
+    </aside>
+  </main>
+
+  <!-- Sticky Bottom Payment Bar -->
+  <div class="checkout-bar">
+    <div class="checkout-bar-inner">
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+        <span class="slug-pill">🔗 <span id="barSlugPreview">/i/aryan-and-meera</span></span>
+        <span style="font-size:13px; color:var(--muted);" id="gatewayHint">Instant activation after payment</span>
+      </div>
+      <button type="button" class="btn btn-primary" id="payNowBtn" style="padding:12px 28px; font-size:14.5px;">
+        Pay <span data-price-label>₹499</span> &amp; Get Live Link →
+      </button>
+    </div>
+  </div>
+
+  <!-- Sandbox / Demo Payment Modal (shown when Razorpay/Cashfree keys not yet configured) -->
+  <div class="modal-backdrop" id="demoPayModal" hidden>
+    <div class="modal-box">
+      <div class="kicker" style="margin-bottom:10px;">Sandbox Checkout · Test Mode</div>
+      <h3>Complete Payment</h3>
+      <p style="color:var(--muted); font-size:13.5px; margin:0 0 16px;">
+        Live Razorpay/Cashfree keys haven't been added in Admin Settings yet, so you're previewing the instant payment &amp; unlock flow in Sandbox Mode.
+      </p>
+      <div style="background:var(--surface-warm); border-radius:14px; padding:14px; margin-bottom:18px; font-size:13.5px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+          <span>Luxury Digital Invitation</span>
+          <strong id="demoModalAmount">₹499</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px;">
+          <span>Custom Shareable Link</span>
+          <span id="demoModalSlug">/i/aryan-and-meera</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button type="button" class="btn btn-primary" id="confirmDemoPayBtn">✓ Pay Now &amp; Unlock Instant Link</button>
+        <button type="button" class="btn btn-outline" id="cancelDemoPayBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Success & Instant Shareable Link Modal -->
+  <div class="modal-backdrop" id="successModal" hidden>
+    <div class="modal-box" style="text-align:center;">
+      <div style="font-size:44px; margin-bottom:6px;">🎉</div>
+      <h3>Your Invitation Is Live!</h3>
+      <p style="color:var(--muted); font-size:14px; margin:0 0 18px;">
+        Payment confirmed! Share your royal wedding link with family &amp; friends on WhatsApp right away.
+      </p>
+
+      <div style="text-align:left; font-size:12px; font-weight:700; color:var(--sage-dark);">1. SHAREABLE GUEST LINK</div>
+      <div class="copy-link-row">
+        <input type="text" id="finalInviteUrl" readonly />
+        <button type="button" class="btn btn-primary btn-sm" data-copy-target="finalInviteUrl">Copy</button>
+      </div>
+
+      <div style="display:flex; gap:10px; margin: 12px 0 20px;">
+        <a class="btn btn-primary" id="openLiveInviteBtn" href="#" target="_blank" style="flex:1;">Open Live Card ↗</a>
+        <a class="btn btn-gold" id="shareWaInviteBtn" href="#" target="_blank" style="flex:1;">Share on WhatsApp</a>
+      </div>
+
+      <div style="text-align:left; font-size:12px; font-weight:700; color:var(--muted);">2. PRINTABLE QR CODE (For Physical Cards &amp; Sweet Boxes)</div>
+      <div style="display:flex; align-items:center; gap:14px; background:var(--surface-warm); padding:12px; border-radius:14px; margin:8px 0 18px; text-align:left;">
+        <img id="finalQrImg" src="" alt="Invitation QR Code" width="84" height="84" style="border-radius:10px; border:1px solid var(--border); background:#fff; padding:4px;" />
+        <div style="flex:1;">
+          <div style="font-size:13px; font-weight:700;">Scan-to-Open Wedding QR</div>
+          <div style="font-size:11.5px; color:var(--muted); margin:2px 0 8px;">Print on physical cards or WhatsApp status.</div>
+          <a class="btn btn-outline btn-sm" id="downloadQrBtn" href="#" download="wedding-qr.png" target="_blank">↓ Download QR</a>
+        </div>
+      </div>
+
+      <div style="text-align:left; font-size:12px; font-weight:700; color:var(--muted);">3. YOUR PRIVATE RSVP &amp; EDIT DASHBOARD (Bookmark this!)</div>
+      <div class="copy-link-row">
+        <input type="text" id="finalManageUrl" readonly />
+        <button type="button" class="btn btn-outline btn-sm" data-copy-target="finalManageUrl">Copy</button>
+      </div>
+      <a class="btn btn-outline" id="openManageBtn" href="#" target="_blank" style="width:100%; margin-top:6px;">Open Guest RSVP Dashboard →</a>
+    </div>
+  </div>
+
+  <script src="/js/themes.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/invitation-renderer.js"></script>
+  <script>
+    (async function () {
+      const qs = new URLSearchParams(location.search);
+      const state = {
+        themeId: qs.get('theme') || 'sage-garden',
+        draftId: '',
+        manageToken: '',
+        slugAvailable: true,
+        gallery: [],
+        customAudioUrl: '',
+        settings: { price_inr: 499, brand_name: 'NoorVows', payment_provider: 'demo' },
+        timeline: [
+          { title: 'Guest Arrival & Welcome Drinks', date: 'Feb 14, 2027', time: '6:30 PM', note: 'We warmly welcome you with floral garlands' },
+          { title: 'Baraat & Varmala', date: 'Feb 14, 2027', time: '7:30 PM', note: 'Your presence means a lot to us' },
+          { title: 'Wedding Pheras & Dinner', date: 'Feb 14, 2027', time: '9:00 PM', note: 'Royal courtyard feast under the stars' }
+        ],
+        preWeddingEvents: [
+          { title: 'Mehendi', date: 'Feb 12, 2027', time: '4:00 PM', location: 'At Courtyard Lawn' },
+          { title: 'Haldi', date: 'Feb 13, 2027', time: '10:30 AM', location: 'At Poolside Terrace' }
+        ]
+      };
+
+      document.getElementById('originPrefix').textContent = `${location.origin}/i/`;
+
+      // Load public config
+      try {
+        const cfgRes = await fetch('/api/public/config');
+        const cfg = await cfgRes.json();
+        state.settings = cfg.settings || state.settings;
+        document.querySelectorAll('[data-brand-name]').forEach((el) => (el.textContent = state.settings.brand_name));
+        document.querySelectorAll('[data-brand-mark]').forEach((el) => (el.textContent = (state.settings.brand_name || 'S').charAt(0).toUpperCase()));
+        document.querySelectorAll('[data-price-label]').forEach((el) => (el.textContent = `₹${state.settings.price_inr}`));
+        const gwHint = document.getElementById('gatewayHint');
+        if (state.settings.payment_provider === 'razorpay') {
+          gwHint.textContent = 'Secured by Razorpay · UPI, Cards, NetBanking';
+        } else if (state.settings.payment_provider === 'cashfree') {
+          gwHint.textContent = 'Secured by Cashfree · UPI, Cards, NetBanking';
+        } else {
+          gwHint.textContent = 'Sandbox Test Mode · Instant Link Preview';
+        }
+      } catch {}
+
+      // Check if returning from Cashfree redirect
+      if (qs.get('cf_order_id') && qs.get('inv_id')) {
+        try {
+          const ver = await fetch('/api/payments/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              invitationId: qs.get('inv_id'),
+              provider: 'cashfree',
+              order_id: qs.get('cf_order_id')
+            })
+          });
+          const data = await ver.json();
+          if (ver.ok && data.success) {
+            showSuccessModal(data);
+          }
+        } catch {}
+      }
+
+      // Render theme swatches
+      const swatchesEl = document.getElementById('themeSwatches');
+      function renderSwatches() {
+        swatchesEl.innerHTML = window.NoorThemes.list
+          .map((t) => `
+            <button type="button" class="swatch-btn ${t.id === state.themeId ? 'is-active' : ''}" data-pick-theme="${t.id}">
+              <span class="swatch-dot" style="background:${t.doorBg};"></span>
+              <span class="swatch-name">${t.name}</span>
+            </button>
+          `)
+          .join('');
+        swatchesEl.querySelectorAll('[data-pick-theme]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.themeId = btn.dataset.pickTheme;
+            renderSwatches();
+            syncPreview();
+          });
+        });
+      }
+      renderSwatches();
+
+      // Dynamic Timeline & Pre-wedding Rows
+      function renderTimelineRows() {
+        const wrap = document.getElementById('timelineRows');
+        wrap.innerHTML = state.timeline
+          .map((row, idx) => `
+            <div class="dyn-row">
+              <input type="text" placeholder="Event Title (e.g. Varmala)" value="${escAttr(row.title)}" data-tl="${idx}" data-k="title" />
+              <input type="text" placeholder="Date (e.g. Feb 14, 2027)" value="${escAttr(row.date)}" data-tl="${idx}" data-k="date" />
+              <button type="button" class="btn btn-danger btn-sm" data-del-tl="${idx}">✕</button>
+              <input type="text" placeholder="Time (e.g. 7:30 PM)" value="${escAttr(row.time)}" data-tl="${idx}" data-k="time" />
+              <input type="text" placeholder="Short note" value="${escAttr(row.note)}" data-tl="${idx}" data-k="note" style="grid-column:span 2;" />
+            </div>
+          `)
+          .join('');
+        wrap.querySelectorAll('input[data-tl]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            state.timeline[Number(inp.dataset.tl)][inp.dataset.k] = inp.value;
+            debouncedPreview();
+          });
+        });
+        wrap.querySelectorAll('[data-del-tl]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.timeline.splice(Number(btn.dataset.delTl), 1);
+            renderTimelineRows();
+            syncPreview();
+          });
+        });
+      }
+
+      function renderPreEventRows() {
+        const wrap = document.getElementById('preEventRows');
+        wrap.innerHTML = state.preWeddingEvents
+          .map((row, idx) => `
+            <div class="dyn-row">
+              <input type="text" placeholder="Function (e.g. Mehendi)" value="${escAttr(row.title)}" data-pe="${idx}" data-k="title" />
+              <input type="text" placeholder="Date (e.g. Feb 12, 2027)" value="${escAttr(row.date)}" data-pe="${idx}" data-k="date" />
+              <button type="button" class="btn btn-danger btn-sm" data-del-pe="${idx}">✕</button>
+              <input type="text" placeholder="Time (e.g. 4:00 PM)" value="${escAttr(row.time)}" data-pe="${idx}" data-k="time" />
+              <input type="text" placeholder="Location" value="${escAttr(row.location)}" data-pe="${idx}" data-k="location" style="grid-column:span 2;" />
+            </div>
+          `)
+          .join('');
+        wrap.querySelectorAll('input[data-pe]').forEach((inp) => {
+          inp.addEventListener('input', () => {
+            state.preWeddingEvents[Number(inp.dataset.pe)][inp.dataset.k] = inp.value;
+            debouncedPreview();
+          });
+        });
+        wrap.querySelectorAll('[data-del-pe]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.preWeddingEvents.splice(Number(btn.dataset.delPe), 1);
+            renderPreEventRows();
+            syncPreview();
+          });
+        });
+      }
+
+      function escAttr(v) {
+        return String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+      }
+
+      renderTimelineRows();
+      renderPreEventRows();
+
+      document.getElementById('addTimelineBtn').addEventListener('click', () => {
+        state.timeline.push({ title: 'Reception', date: '', time: '', note: '' });
+        renderTimelineRows();
+      });
+      document.getElementById('addPreEventBtn').addEventListener('click', () => {
+        state.preWeddingEvents.push({ title: 'Sangeet Night', date: '', time: '', location: '' });
+        renderPreEventRows();
+      });
+
+      // Collect payload from form
+      function collectPayload() {
+        const val = (id) => (document.getElementById(id)?.value || '').trim();
+        return {
+          tagline: val('tagline'),
+          taglineHindi: val('taglineHindi'),
+          groomName: val('groomName') || 'Aryan',
+          groomParents: val('groomParents'),
+          groomBio: val('groomBio'),
+          brideName: val('brideName') || 'Meera',
+          brideParents: val('brideParents'),
+          brideBio: val('brideBio'),
+          welcomeMessage: val('welcomeMessage'),
+          welcomeMessageHindi: val('welcomeMessageHindi'),
+          weddingDate: val('weddingDate') || '2027-02-14',
+          weddingTime: val('weddingTime') || '19:30',
+          scratchPrompt: val('scratchPrompt') || 'Scratch to Reveal',
+          scratchRevealTitle: val('scratchRevealTitle') || 'Our forever begins',
+          venueName: val('venueName'),
+          venueCity: val('venueCity'),
+          venueAddress: val('venueAddress'),
+          mapQuery: val('venueAddress') || `${val('venueName')} ${val('venueCity')}`.trim(),
+          mapUrl: val('mapUrl'),
+          musicTrack: val('musicTrack'),
+          customAudioUrl: state.customAudioUrl,
+          bilingual: document.getElementById('bilingual').checked,
+          timeline: state.timeline,
+          preWeddingEvents: state.preWeddingEvents,
+          dressCodeWomen: val('dressCodeWomen'),
+          dressCodeMen: val('dressCodeMen'),
+          transportation: val('transportation'),
+          accommodation: val('accommodation'),
+          giftsNote: val('giftsNote'),
+          rsvpEnabled: true,
+          rsvpWhatsapp: val('rsvpWhatsapp'),
+          gallery: state.gallery
+        };
+      }
+
+      // Mount Live Phone Preview (start opened=true after initial load or closed so user sees doors!)
+      const previewEl = document.getElementById('livePhonePreview');
+      const renderer = window.createInvitationRenderer(previewEl, {
+        themeId: state.themeId,
+        payload: collectPayload(),
+        isDemo: false,
+        isPreview: true,
+        startOpened: false,
+        brandName: state.settings.brand_name
+      });
+
+      let previewDebounce = null;
+      function syncPreview() {
+        renderer.update({ themeId: state.themeId, payload: collectPayload() });
+      }
+      function debouncedPreview() {
+        clearTimeout(previewDebounce);
+        previewDebounce = setTimeout(syncPreview, 240);
+      }
+
+      document.getElementById('replayAnimBtn').addEventListener('click', () => {
+        renderer.replayDoors();
+        previewEl.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Auto-sync form inputs to preview
+      const liveIds = [
+        'musicTrack', 'bilingual', 'groomName', 'brideName', 'groomParents', 'brideParents',
+        'groomBio', 'brideBio', 'tagline', 'taglineHindi', 'welcomeMessage', 'welcomeMessageHindi',
+        'weddingDate', 'weddingTime', 'scratchPrompt', 'scratchRevealTitle',
+        'venueName', 'venueCity', 'venueAddress', 'mapUrl',
+        'dressCodeWomen', 'dressCodeMen', 'transportation', 'accommodation', 'giftsNote', 'rsvpWhatsapp'
+      ];
+      let slugManuallyEdited = false;
+      let welcomeManuallyEdited = false;
+      document.getElementById('welcomeMessage').addEventListener('input', () => {
+        welcomeManuallyEdited = true;
+      });
+      liveIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener('input', () => {
+          if (id === 'groomName' || id === 'brideName') {
+            const gRaw = document.getElementById('groomName').value.trim() || 'Aryan';
+            const bRaw = document.getElementById('brideName').value.trim() || 'Meera';
+            if (!welcomeManuallyEdited) {
+              document.getElementById('welcomeMessage').value =
+                `We are honored to welcome you to the Wedding ceremony of ${gRaw} & ${bRaw} as they begin their journey together in faith and love. We thank you for being part of this blessed occasion.`;
+            }
+            if (!slugManuallyEdited) {
+              const g = gRaw.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'groom';
+              const b = bRaw.toLowerCase().replace(/[^a-z0-9]+/g, '') || 'bride';
+              document.getElementById('customSlug').value = `${g}-and-${b}`;
+              checkSlug();
+            }
+          }
+          debouncedPreview();
+        });
+        el.addEventListener('change', debouncedPreview);
+      });
+
+      // Slug availability check
+      const slugInput = document.getElementById('customSlug');
+      const slugStatus = document.getElementById('slugStatus');
+      const barSlug = document.getElementById('barSlugPreview');
+      let slugTimer = null;
+
+      function checkSlug() {
+        clearTimeout(slugTimer);
+        const val = slugInput.value.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+        barSlug.textContent = `/i/${val || 'your-link'}`;
+        slugTimer = setTimeout(async () => {
+          const res = await fetch(`/api/slug-check?slug=${encodeURIComponent(val)}&ignoreId=${encodeURIComponent(state.draftId)}`);
+          const data = await res.json();
+          state.slugAvailable = Boolean(data.available);
+          if (data.available) {
+            slugStatus.textContent = `✓ Available! Your link will be ${location.origin}/i/${data.slug}`;
+            slugStatus.style.color = '#2f7a4b';
+          } else {
+            slugStatus.textContent = `✕ ${data.reason || 'Unavailable'}`;
+            slugStatus.style.color = '#b53a3a';
+          }
+        }, 250);
+      }
+
+      slugInput.addEventListener('input', () => {
+        slugManuallyEdited = true;
+        checkSlug();
+      });
+      checkSlug();
+
+      // Photo Upload (with client-side canvas resize for fast loading)
+      function renderGalleryThumbs() {
+        const grid = document.getElementById('galleryPreviewGrid');
+        grid.innerHTML = state.gallery
+          .map((url, idx) => `
+            <div class="upload-thumb">
+              <img src="${url}" alt="Uploaded ${idx + 1}" />
+              <button type="button" data-rm-img="${idx}" title="Remove">✕</button>
+            </div>
+          `)
+          .join('');
+        grid.querySelectorAll('[data-rm-img]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.gallery.splice(Number(btn.dataset.rmImg), 1);
+            renderGalleryThumbs();
+            syncPreview();
+          });
+        });
+      }
+
+      function compressImageFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+              const maxW = 1080;
+              const scale = Math.min(1, maxW / img.width);
+              const c = document.createElement('canvas');
+              c.width = Math.round(img.width * scale);
+              c.height = Math.round(img.height * scale);
+              c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+              resolve(c.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      document.getElementById('galleryUploadInput').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []).slice(0, 6 - state.gallery.length);
+        const status = document.getElementById('galleryStatus');
+        if (!files.length) return;
+        status.textContent = 'Uploading & optimizing photos...';
+        for (const f of files) {
+          try {
+            const dataUrl = await compressImageFile(f);
+            const resp = await fetch('/api/upload', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ dataUrl })
+            });
+            const data = await resp.json();
+            if (resp.ok && data.url) state.gallery.push(data.url);
+          } catch {}
+        }
+        e.target.value = '';
+        status.textContent = `${state.gallery.length}/6 photos uploaded.`;
+        renderGalleryThumbs();
+        syncPreview();
+      });
+
+      // Custom Audio Upload
+      document.getElementById('customAudioInput').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const status = document.getElementById('audioStatus');
+        if (file.size > 4.5 * 1024 * 1024) {
+          status.textContent = 'Please keep audio file under 4.5 MB.';
+          return;
+        }
+        status.textContent = 'Uploading music...';
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const resp = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ dataUrl: reader.result })
+          });
+          const data = await resp.json();
+          if (resp.ok && data.url) {
+            state.customAudioUrl = data.url;
+            status.textContent = `✓ Uploaded: ${file.name}`;
+            syncPreview();
+          } else {
+            status.textContent = data.error || 'Upload failed';
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Mobile view toggle
+      document.querySelectorAll('[data-mobile-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mobile-tab]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById('builderLayout').dataset.mobileView = btn.dataset.mobileTab;
+        });
+      });
+
+      // Dynamic script loader for Razorpay / Cashfree
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          if (document.querySelector(`script[src="${src}"]`)) return resolve();
+          const s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      // Pay Now & Unlock Flow
+      const payBtn = document.getElementById('payNowBtn');
+      let activeDemoOrder = null;
+
+      payBtn.addEventListener('click', async () => {
+        const groomName = document.getElementById('groomName').value.trim();
+        const brideName = document.getElementById('brideName').value.trim();
+        const customerName = document.getElementById('customerName').value.trim() || `${groomName} & ${brideName}`;
+        const customerPhone = document.getElementById('customerPhone').value.trim();
+        const customerEmail = document.getElementById('customerEmail').value.trim();
+        const slug = document.getElementById('customSlug').value.trim();
+
+        if (!groomName || !brideName) {
+          alert('Please enter both Groom and Bride names.');
+          return;
+        }
+        if (!state.slugAvailable) {
+          alert('Please choose an available custom link name in Section 9.');
+          document.getElementById('customSlug').focus();
+          return;
+        }
+
+        payBtn.disabled = true;
+        payBtn.textContent = 'Preparing secure checkout...';
+
+        try {
+          // 1. Save draft invitation
+          const saveRes = await fetch('/api/invitations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              draftId: state.draftId,
+              manageToken: state.manageToken,
+              slug,
+              theme: state.themeId,
+              customer_name: customerName,
+              customer_email: customerEmail,
+              customer_phone: customerPhone,
+              payload: collectPayload()
+            })
+          });
+          const saved = await saveRes.json();
+          if (!saveRes.ok) throw new Error(saved.error || 'Could not save invitation');
+
+          state.draftId = saved.id;
+          state.manageToken = saved.manageToken;
+
+          // 2. Create payment order
+          const ordRes = await fetch('/api/payments/create-order', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ invitationId: state.draftId })
+          });
+          const order = await ordRes.json();
+          if (!ordRes.ok) throw new Error(order.error || 'Could not initialize payment');
+
+          if (order.alreadyPaid) {
+            showSuccessModal(order);
+            return;
+          }
+
+          // 3. Launch appropriate gateway
+          if (order.provider === 'razorpay') {
+            await loadScript('https://checkout.razorpay.com/v1/checkout.js');
+            const rzp = new window.Razorpay({
+              key: order.keyId,
+              amount: order.amountPaise,
+              currency: order.currency,
+              name: order.brandName || 'NoorVows',
+              description: `Wedding Invitation (${order.slug})`,
+              order_id: order.orderId,
+              prefill: order.prefill,
+              theme: { color: '#4a5d3f' },
+              handler: async function (response) {
+                const verRes = await fetch('/api/payments/verify', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    invitationId: state.draftId,
+                    provider: 'razorpay',
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature
+                  })
+                });
+                const verified = await verRes.json();
+                if (!verRes.ok) {
+                  alert(verified.error || 'Payment verification failed');
+                } else {
+                  showSuccessModal(verified);
+                }
+                resetPayButton();
+              },
+              modal: { ondismiss: resetPayButton }
+            });
+            rzp.open();
+          } else if (order.provider === 'cashfree') {
+            await loadScript('https://sdk.cashfree.com/js/v3/cashfree.js');
+            const cashfree = window.Cashfree({ mode: order.cashfreeEnv || 'sandbox' });
+            cashfree.checkout({ paymentSessionId: order.paymentSessionId, redirectTarget: '_self' });
+          } else {
+            // Demo / Sandbox modal
+            activeDemoOrder = order;
+            document.getElementById('demoModalAmount').textContent = `₹${Math.round(order.amountPaise / 100)}`;
+            document.getElementById('demoModalSlug').textContent = `/i/${order.slug}`;
+            document.getElementById('demoPayModal').hidden = false;
+            resetPayButton();
+          }
+        } catch (err) {
+          alert(err.message || 'Checkout error');
+          resetPayButton();
+        }
+      });
+
+      function resetPayButton() {
+        payBtn.disabled = false;
+        payBtn.innerHTML = `Pay <span data-price-label>₹${state.settings.price_inr}</span> &amp; Get Live Link →`;
+      }
+
+      document.getElementById('cancelDemoPayBtn').addEventListener('click', () => {
+        document.getElementById('demoPayModal').hidden = true;
+      });
+
+      document.getElementById('confirmDemoPayBtn').addEventListener('click', async () => {
+        if (!activeDemoOrder) return;
+        const btn = document.getElementById('confirmDemoPayBtn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying payment...';
+        try {
+          const verRes = await fetch('/api/payments/verify', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              invitationId: state.draftId,
+              provider: 'demo',
+              order_id: activeDemoOrder.orderId
+            })
+          });
+          const data = await verRes.json();
+          if (!verRes.ok) throw new Error(data.error || 'Verification failed');
+          document.getElementById('demoPayModal').hidden = true;
+          showSuccessModal(data);
+        } catch (err) {
+          alert(err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✓ Pay Now & Unlock Instant Link';
+        }
+      });
+
+      function showSuccessModal(data) {
+        document.getElementById('finalInviteUrl').value = data.inviteUrl;
+        document.getElementById('finalManageUrl').value = data.manageUrl;
+        document.getElementById('openLiveInviteBtn').href = data.inviteUrl;
+        document.getElementById('openManageBtn').href = data.manageUrl;
+        const groom = document.getElementById('groomName').value.trim();
+        const bride = document.getElementById('brideName').value.trim();
+        const waText = `✨ You're warmly invited to the wedding celebration of ${groom} & ${bride}! Tap the royal seal to open your interactive invitation:\n${data.inviteUrl}`;
+        document.getElementById('shareWaInviteBtn').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&color=33422b&bgcolor=fcf9f2&data=${encodeURIComponent(data.inviteUrl)}`;
+        document.getElementById('finalQrImg').src = qrSrc;
+        document.getElementById('downloadQrBtn').href = qrSrc;
+        document.getElementById('successModal').hidden = false;
+      }
+
+      document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const input = document.getElementById(btn.dataset.copyTarget);
+          await navigator.clipboard.writeText(input.value);
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = orig), 1500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

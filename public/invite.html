@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/invitation.css" />
+  <style>
+    .inv-loading-state {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #463d30;
+    }
+    .inv-loading-state h2 { font-family: 'Great Vibes', cursive; font-size: 40px; margin: 0 0 8px; }
+    .inv-loading-state a { margin-top: 16px; color: #5d6e4c; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body class="inv-standalone-page">
+  <main class="inv-standalone-frame" id="inviteApp">
+    <div class="inv-loading-state">
+      <h2>Opening Invitation...</h2>
+      <p>Preparing your royal wedding card</p>
+    </div>
+  </main>
+
+  <script src="/js/themes.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/invitation-renderer.js"></script>
+  <script>
+    (async function () {
+      const app = document.getElementById('inviteApp');
+      const parts = location.pathname.replace(/\/+$/, '').split('/');
+      const slug = parts[parts.length - 1];
+      const token = new URLSearchParams(location.search).get('token') || '';
+
+      try {
+        const res = await fetch(`/api/invitations/${encodeURIComponent(slug)}${token ? `?token=${encodeURIComponent(token)}` : ''}`);
+        const data = await res.json();
+        if (!res.ok) {
+          app.innerHTML = `
+            <div class="inv-loading-state">
+              <h2>Invitation Unavailable</h2>
+              <p>${data.error || 'This wedding link could not be found.'}</p>
+              <a href="/">Create Your Own Luxury Invitation →</a>
+            </div>`;
+          return;
+        }
+
+        const p = data.payload || {};
+        document.title = `${p.groomName || 'Wedding'} & ${p.brideName || 'Invitation'} — Wedding Invitation`;
+
+        window.createInvitationRenderer(app, {
+          themeId: data.theme,
+          payload: p,
+          slug: data.slug,
+          isDemo: Boolean(data.isDemo),
+          isPreview: false,
+          brandName: data.brand?.brand_name || 'NoorVows'
+        });
+      } catch (err) {
+        app.innerHTML = `
+          <div class="inv-loading-state">
+            <h2>Something Went Wrong</h2>
+            <p>Please check your internet connection and refresh.</p>
+          </div>`;
+      }
+    })();
+  </script>
+</body>
+</html>

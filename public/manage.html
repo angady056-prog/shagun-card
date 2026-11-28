@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Couple RSVP &amp; Invite Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">N</span>
+        <span class="brand-name">Couple Dashboard</span>
+      </a>
+      <a class="btn btn-primary btn-sm" id="openCardNavBtn" href="#" target="_blank">Open Live Invitation ↗</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 20px 64px;" id="manageMain">
+    <p>Loading your private dashboard...</p>
+  </main>
+
+  <script>
+    (async function () {
+      const main = document.getElementById('manageMain');
+      const slug = location.pathname.replace(/\/+$/, '').split('/').pop();
+      const token = new URLSearchParams(location.search).get('token') || '';
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      const res = await fetch(`/api/manage/${encodeURIComponent(slug)}?token=${encodeURIComponent(token)}`);
+      const data = await res.json();
+      if (!res.ok) {
+        main.innerHTML = `<div class="card"><h2>Access Denied</h2><p>${esc(data.error || 'Invalid private dashboard link.')}</p><a class="btn btn-primary" href="/">Back to Home</a></div>`;
+        return;
+      }
+
+      const inv = data.invitation;
+      const p = inv.payload || {};
+      const rsvps = data.rsvps || [];
+      const openBtn = document.getElementById('openCardNavBtn');
+      openBtn.href = inv.inviteUrl;
+
+      const attendingRows = rsvps.filter((r) => r.attending === 'yes');
+      const totalHeadcount = attendingRows.reduce((s, r) => s + Number(r.guests_count || 1), 0);
+      const declinedCount = rsvps.filter((r) => r.attending === 'no').length;
+
+      const waText = `✨ You're warmly invited to the wedding of ${p.groomName} & ${p.brideName}! Tap the royal seal to open your interactive invitation:\n${inv.inviteUrl}`;
+      const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=12&color=33422b&bgcolor=fcf9f2&data=${encodeURIComponent(inv.inviteUrl)}`;
+
+      main.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:14px; margin-bottom:22px;">
+          <div>
+            <div class="kicker" style="margin-bottom:6px;">Private Couple Portal</div>
+            <h1 class="serif" style="font-size:40px; margin:0;">${esc(p.groomName)} &amp; ${esc(p.brideName)}</h1>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <a class="btn btn-outline" href="${esc(qrSrc)}" target="_blank" download="${esc(slug)}-qr.png">↓ QR Code</a>
+            <button type="button" class="btn btn-outline" id="copyShareBtn">Copy Share Link</button>
+            <a class="btn btn-gold" href="https://wa.me/?text=${encodeURIComponent(waText)}" target="_blank">Share on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card"><div class="kpi-label">Total Card Views</div><div class="kpi-val">${inv.views_count || 0}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Total RSVPs</div><div class="kpi-val">${rsvps.length}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Confirmed Guests</div><div class="kpi-val" style="color:var(--success);">${totalHeadcount}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Regretfully Declined</div><div class="kpi-val">${declinedCount}</div></div>
+        </div>
+
+        <section class="card" style="margin-bottom:22px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Guest RSVPs &amp; Blessings</h2>
+              <p class="card-sub">Every response submitted on your live invitation appears here immediately.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="exportCsvBtn">↓ Export CSV</button>
+          </div>
+          ${rsvps.length === 0
+            ? '<p style="color:var(--muted); font-size:14px;">No guest RSVPs yet. Share your link on WhatsApp to start collecting confirmations!</p>'
+            : `
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Guest Name</th><th>Contact</th><th>Status</th><th>Guests</th><th>Wishes / Message</th><th>Date</th></tr>
+                </thead>
+                <tbody>
+                  ${rsvps.map((r) => `
+                    <tr>
+                      <td><strong>${esc(r.guest_name)}</strong></td>
+                      <td>${esc(r.guest_phone || r.guest_email || '—')}</td>
+                      <td><span class="badge ${r.attending === 'yes' ? 'badge-paid' : 'badge-disabled'}">${r.attending === 'yes' ? 'Attending' : 'Declined'}</span></td>
+                      <td>${r.attending === 'yes' ? esc(r.guests_count) : '0'}</td>
+                      <td>${esc(r.message || '—')}</td>
+                      <td>${new Date(r.created_at).toLocaleDateString()}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Quick Edit Invitation Details</h2>
+              <p class="card-sub">Update theme, date, venue, or welcome note — changes go live instantly on the same link.</p>
+            </div>
+          </div>
+          <form id="quickEditForm" class="form-grid">
+            <div class="field">
+              <label>Theme</label>
+              <select id="qeTheme">
+                <option value="sage-garden" ${inv.theme === 'sage-garden' ? 'selected' : ''}>Sage Garden</option>
+                <option value="royal-maroon" ${inv.theme === 'royal-maroon' ? 'selected' : ''}>Royal Maroon &amp; Gold</option>
+                <option value="blush-garden" ${inv.theme === 'blush-garden' ? 'selected' : ''}>Blush Rose &amp; Ivory</option>
+                <option value="midnight-emerald" ${inv.theme === 'midnight-emerald' ? 'selected' : ''}>Midnight Emerald</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Wedding Date</label>
+              <input type="date" id="qeDate" value="${esc(p.weddingDate)}" />
+            </div>
+            <div class="field">
+              <label>Groom Name</label>
+              <input type="text" id="qeGroom" value="${esc(p.groomName)}" />
+            </div>
+            <div class="field">
+              <label>Bride Name</label>
+              <input type="text" id="qeBride" value="${esc(p.brideName)}" />
+            </div>
+            <div class="field">
+              <label>Wedding Time</label>
+              <input type="time" id="qeTime" value="${esc(p.weddingTime)}" />
+            </div>
+            <div class="field">
+              <label>Venue Name</label>
+              <input type="text" id="qeVenue" value="${esc(p.venueName)}" />
+            </div>
+            <div class="field form-full">
+              <label>Venue Address</label>
+              <input type="text" id="qeAddress" value="${esc(p.venueAddress)}" />
+            </div>
+            <div class="field form-full">
+              <label>Welcome Message</label>
+              <textarea id="qeWelcome" rows="3">${esc(p.welcomeMessage)}</textarea>
+            </div>
+            <div class="field form-full" style="display:flex; align-items:center; gap:12px;">
+              <button type="submit" class="btn btn-primary">Save Live Changes</button>
+              <span id="qeMsg" style="font-size:13px; color:var(--success);"></span>
+            </div>
+          </form>
+        </section>
+      `;
+
+      document.getElementById('copyShareBtn').addEventListener('click', async (e) => {
+        await navigator.clipboard.writeText(inv.inviteUrl);
+        e.target.textContent = 'Copied!';
+        setTimeout(() => (e.target.textContent = 'Copy Share Link'), 1500);
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const rows = [['Name', 'Email', 'Phone', 'Status', 'Guests', 'Message', 'Submitted At']];
+        rsvps.forEach((r) => {
+          rows.push([r.guest_name, r.guest_email, r.guest_phone, r.attending, r.guests_count, r.message, r.created_at]);
+        });
+        const csv = rows.map((row) => row.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${slug}-rsvps.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('quickEditForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const updatedPayload = {
+          ...p,
+          groomName: document.getElementById('qeGroom').value.trim(),
+          brideName: document.getElementById('qeBride').value.trim(),
+          weddingDate: document.getElementById('qeDate').value,
+          weddingTime: document.getElementById('qeTime').value,
+          venueName: document.getElementById('qeVenue').value.trim(),
+          venueAddress: document.getElementById('qeAddress').value.trim(),
+          mapQuery: document.getElementById('qeAddress').value.trim() || document.getElementById('qeVenue').value.trim(),
+          welcomeMessage: document.getElementById('qeWelcome').value.trim()
+        };
+        const resp = await fetch(`/api/manage/${encodeURIComponent(slug)}?token=${encodeURIComponent(token)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ theme: document.getElementById('qeTheme').value, payload: updatedPayload })
+        });
+        const msg = document.getElementById('qeMsg');
+        if (resp.ok) {
+          msg.textContent = '✓ Saved! Your live invitation link is updated.';
+          msg.style.color = '#2f7a4b';
+        } else {
+          msg.textContent = 'Could not save changes.';
+          msg.style.color = '#b53a3a';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

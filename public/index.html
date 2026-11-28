@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shagun Card — Luxury Interactive Wedding Invitations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/invitation.css" />
+  <link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" data-brand-mark>S</span>
+        <span class="brand-name" data-brand-name>Shagun Card</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#themes" class="hide-sm">Themes</a>
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="#pricing" class="hide-sm">Pricing</a>
+        <a href="/admin" class="hide-sm">Admin</a>
+        <a class="btn btn-primary btn-sm" href="/create">Create Invitation</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="kicker">✦ Self-Serve Luxury Wedding Invitations</div>
+        <h1>The Wedding Invite Your Guests Won't Stop Talking About.</h1>
+        <p class="lead">
+          Embossed royal doors, parting silk curtains, scratch-to-reveal glittery heart, music, live countdown, Google Maps &amp; guest RSVPs. Fill your details, preview live, pay online, and get your shareable WhatsApp link instantly.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="/create">Create Yours Now — <span data-price-label>₹499</span></a>
+          <a class="btn btn-outline" href="#themes">Explore 4 Luxury Themes</a>
+        </div>
+        <div class="hero-trust">
+          <span>✓ Live preview before you pay</span>
+          <span>✓ Instant custom link</span>
+          <span>✓ Built-in Guest RSVP tracker</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" id="heroPhonePreview"></div>
+        </div>
+        <div class="phone-hint">👆 Tap the seal on the phone above to experience the royal door &amp; curtain reveal!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="themes">
+    <div class="container">
+      <div class="section-head">
+        <h2>Choose Your Royal Theme</h2>
+        <p>Every theme includes animated double doors, draped curtains, illustrated courtyard artwork, interactive scratch heart, music &amp; live RSVP.</p>
+      </div>
+      <div class="themes-grid" id="themesGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="features" style="background: var(--surface-warm);">
+    <div class="container">
+      <div class="section-head">
+        <h2>Everything Inside One Shareable Link</h2>
+        <p>Zero app downloads for your guests — opens effortlessly inside WhatsApp, Instagram, Safari &amp; Chrome.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🚪</div>
+          <h3>Door &amp; Curtain Reveal</h3>
+          <p>Embossed botanical double doors swing open to part royal silk curtains and reveal your couple announcement.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Scratch-to-Reveal Heart</h3>
+          <p>Guests rub the glittery metallic heart to uncover your wedding date with confetti &amp; Save to Calendar.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎵</div>
+          <h3>Romantic Background Music</h3>
+          <p>Choose from curated built-in wedding melodies or upload your own special song with a floating mute toggle.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📍</div>
+          <h3>Timeline, Events &amp; Maps</h3>
+          <p>Showcase Haldi, Mehendi, Ceremony &amp; Reception with live countdown, dress code, stay info &amp; Google Maps.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💌</div>
+          <h3>Working Guest RSVP</h3>
+          <p>Receive guest confirmations, headcount &amp; wishes in your private couple dashboard — export to CSV anytime.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>English + हिंदी Toggle</h3>
+          <p>Enable bilingual mode so elders and friends can switch between English and Hindi with a single tap.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Link After Payment</h3>
+          <p>Customize everything yourself with real-time preview. Pay once via UPI/Cards and unlock your custom URL immediately.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✏️</div>
+          <h3>Edit Anytime Later</h3>
+          <p>Need to update timings or add photos after publishing? Use your private couple link to edit live anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="pricing-card">
+        <div class="kicker" style="margin-bottom:8px;">One-Time Payment · No Subscription</div>
+        <h2 class="serif" style="font-size:38px; margin:0;">Complete Luxury Digital Invitation</h2>
+        <div class="price-row">
+          <span class="price-now" data-price-label>₹499</span>
+          <span class="price-mrp" data-mrp-label>₹1499</span>
+        </div>
+        <p style="color:var(--muted); margin:0; font-size:14px;">Preview everything free first — pay only when you're ready to publish &amp; share!</p>
+
+        <div class="pricing-list">
+          <div>✓ Custom shareable URL: <code>/i/your-names</code></div>
+          <div>✓ All 4 luxury animated themes</div>
+          <div>✓ Scratch-to-reveal heart + confetti</div>
+          <div>✓ Save to Google &amp; Apple Calendar</div>
+          <div>✓ Upload up to 6 couple photos</div>
+          <div>✓ Built-in or custom wedding music</div>
+          <div>✓ Private Guest RSVP &amp; Edit Dashboard</div>
+          <div>✓ Unlimited WhatsApp shares &amp; views</div>
+        </div>
+
+        <a class="btn btn-primary" href="/create" style="padding:14px 34px; font-size:15px;">Start Customizing Free →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>© <span id="yearNow"></span> <strong data-brand-name>Shagun Card</strong> · Munger, Bihar, India</div>
+      <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap;">
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/refund">Refund Policy</a>
+        <a href="/contact">Contact Us</a>
+        <a id="footerWaSupport" href="#" target="_blank" hidden>WhatsApp</a>
+        <a href="/admin">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/themes.js"></script>
+  <script src="/js/music.js"></script>
+  <script src="/js/invitation-renderer.js"></script>
+  <script>
+    (async function () {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      const res = await fetch('/api/public/config');
+      const { settings, demos } = await res.json();
+
+      document.querySelectorAll('[data-brand-name]').forEach((el) => {
+        el.textContent = settings.brand_name || 'Shagun Card';
+      });
+      document.querySelectorAll('[data-brand-mark]').forEach((el) => {
+        el.textContent = (settings.brand_name || 'S').charAt(0).toUpperCase();
+      });
+      document.title = `${settings.brand_name || 'NoorVows'} — ${settings.brand_tagline || 'Luxury Interactive Wedding Invitations'}`;
+
+      const priceStr = `₹${settings.price_inr || 499}`;
+      const mrpStr = `₹${settings.mrp_inr || 1499}`;
+      document.querySelectorAll('[data-price-label]').forEach((el) => (el.textContent = priceStr));
+      document.querySelectorAll('[data-mrp-label]').forEach((el) => (el.textContent = mrpStr));
+
+      if (settings.owner_whatsapp) {
+        const waEl = document.getElementById('footerWaSupport');
+        if (waEl) {
+          waEl.href = `https://wa.me/${encodeURIComponent(settings.owner_whatsapp.replace(/\D/g, ''))}?text=${encodeURIComponent('Hi! I have a question about creating a digital wedding invitation.')}`;
+          waEl.hidden = false;
+        }
+      }
+
+      // Mount interactive Sage Garden demo inside hero phone
+      const sageDemo = demos.find((d) => d.theme === 'sage-garden') || demos[0];
+      if (sageDemo) {
+        window.createInvitationRenderer(document.getElementById('heroPhonePreview'), {
+          themeId: sageDemo.theme,
+          payload: sageDemo.payload,
+          slug: sageDemo.slug,
+          isDemo: true,
+          isPreview: true,
+          brandName: settings.brand_name
+        });
+      }
+
+      // Render 4 theme showcase cards
+      const grid = document.getElementById('themesGrid');
+      const demoByTheme = Object.fromEntries(demos.map((d) => [d.theme, d]));
+
+      grid.innerHTML = window.NoorThemes.list
+        .map((theme) => {
+          const demo = demoByTheme[theme.id];
+          const pattern = window.NoorThemes.embossedDoorSvg(theme);
+          return `
+            <article class="theme-card">
+              <div class="theme-visual" style="background-image:${pattern}, ${theme.doorBg}; background-size:150px 180px, cover;">
+                <span class="theme-visual-badge">${theme.badge}</span>
+                <div class="theme-visual-seal" style="background:${theme.sealBg}; border-color:${theme.sealBorder}; color:${theme.sealText};">
+                  <span style="font-family:'Great Vibes',cursive; font-size:22px; line-height:1;">A &amp; M</span>
+                  <span style="font-family:'Cinzel',serif; font-size:8.5px; letter-spacing:1.6px; margin-top:4px;">TAP TO OPEN</span>
+                </div>
+              </div>
+              <div class="theme-card-body">
+                <h3>${theme.name}</h3>
+                <p>${theme.subtitle}</p>
+                <div class="theme-card-actions">
+                  ${demo ? `<a class="btn btn-outline" href="/i/${demo.slug}" target="_blank">Live Demo</a>` : ''}
+                  <a class="btn btn-primary" href="/create?theme=${theme.id}">Use Design</a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    })();
+  </script>
+</body>
+</html>

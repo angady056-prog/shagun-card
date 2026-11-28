@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Admin Dashboard — Shagun Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/studio.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Shagun Card Admin</span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a class="btn btn-outline btn-sm" href="/">View Storefront</a>
+        <button type="button" class="btn btn-outline btn-sm" id="logoutBtn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 20px 72px;">
+    <!-- Login Gate -->
+    <section id="loginView" class="card" style="max-width:420px; margin:48px auto; text-align:center;">
+      <h1 class="serif" style="font-size:36px; margin:0 0 6px;">Admin Sign In</h1>
+      <p style="color:var(--muted); font-size:13.5px; margin:0 0 20px;">Manage customer orders, payments, pricing &amp; Razorpay/Cashfree gateway keys.</p>
+      <form id="loginForm" style="text-align:left;">
+        <div class="field" style="margin-bottom:14px;">
+          <label for="adminPass">Admin Password</label>
+          <input type="password" id="adminPass" required placeholder="Enter admin password" />
+          <div class="field-hint">Default password on first install: <code>admin123</code> (change in Settings below)</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Dashboard →</button>
+        <div id="loginErr" style="color:var(--danger); font-size:12.5px; margin-top:10px; text-align:center;"></div>
+      </form>
+    </section>
+
+    <!-- Main Dashboard -->
+    <div id="dashView" hidden>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+        <div>
+          <h1 class="serif" style="font-size:38px; margin:0;">Business Dashboard</h1>
+          <p style="color:var(--muted); margin:2px 0 0; font-size:13.5px;">Track sales, approve manual orders, and configure Razorpay / Cashfree payments.</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="refreshBtn">↺ Refresh Data</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Total Revenue</div><div class="kpi-val" id="kpiRev" style="color:var(--success);">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Paid Orders</div><div class="kpi-val" id="kpiPaid">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Unpaid Draft Leads</div><div class="kpi-val" id="kpiDraft">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Guest RSVPs</div><div class="kpi-val" id="kpiRsvps">0</div></div>
+      </div>
+
+      <!-- Orders & Invitations Table -->
+      <section class="card" style="margin-bottom:24px;">
+        <div class="card-header" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="card-title">Customer Orders &amp; Invitations</h2>
+            <p class="card-sub">Customers who filled the form appear here immediately (Paid = active link, Draft = lead who hasn't paid yet).</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <select id="filterStatus" style="padding:7px 12px; border-radius:999px; border:1px solid var(--border); font-size:12.5px;">
+              <option value="customers">Customer Orders Only</option>
+              <option value="all">All (Including Demos)</option>
+              <option value="paid">Paid Only</option>
+              <option value="draft">Draft Leads Only</option>
+            </select>
+            <input type="search" id="searchOrders" placeholder="Search couple, slug, phone..." style="padding:7px 12px; border-radius:999px; border:1px solid var(--border); font-size:12.5px;" />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Couple &amp; Link</th>
+                <th>Customer Contact</th>
+                <th>Theme</th>
+                <th>Amount / Gateway</th>
+                <th>Status</th>
+                <th>Stats</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings & Payment Gateway -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pricing, Branding &amp; Payment Gateway Settings</h2>
+            <p class="card-sub">Switch from Sandbox Mode to Live Razorpay or Cashfree anytime right here — no code changes needed.</p>
+          </div>
+        </div>
+        <form id="settingsForm" class="form-grid">
+          <div class="field">
+            <label>Studio Brand Name</label>
+            <input type="text" id="setBrand" />
+          </div>
+          <div class="field">
+            <label>Tagline</label>
+            <input type="text" id="setTagline" />
+          </div>
+          <div class="field">
+            <label>Selling Price (INR ₹)</label>
+            <input type="number" id="setPrice" min="1" />
+          </div>
+          <div class="field">
+            <label>Original MRP Strikethrough (INR ₹)</label>
+            <input type="number" id="setMrp" min="1" />
+          </div>
+          <div class="field">
+            <label>Your Support WhatsApp (with country code)</label>
+            <input type="text" id="setWa" placeholder="919876543210" />
+          </div>
+          <div class="field">
+            <label>Support Email</label>
+            <input type="email" id="setEmail" />
+          </div>
+          <div class="field form-full">
+            <label>Business Address (shown on Contact &amp; Legal pages for Razorpay KYC)</label>
+            <input type="text" id="setAddr" placeholder="Munger, Bihar, India" />
+          </div>
+
+          <div class="field form-full" style="border-top:1px solid var(--border); padding-top:14px; margin-top:4px;">
+            <label>Active Payment Gateway Mode</label>
+            <select id="setProvider">
+              <option value="demo">Demo / Sandbox Mode (Test flow without API keys)</option>
+              <option value="razorpay">Razorpay (UPI, Cards, NetBanking — Automatic Verify)</option>
+              <option value="cashfree">Cashfree Payments (UPI, Cards — Automatic Verify)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Razorpay Key ID</label>
+            <input type="text" id="setRzpKey" placeholder="rzp_live_... or rzp_test_..." />
+          </div>
+          <div class="field">
+            <label>Razorpay Key Secret</label>
+            <input type="password" id="setRzpSecret" placeholder="Paste Razorpay Secret" />
+          </div>
+
+          <div class="field">
+            <label>Cashfree App ID</label>
+            <input type="text" id="setCfApp" placeholder="Cashfree Client ID" />
+          </div>
+          <div class="field">
+            <label>Cashfree Secret Key</label>
+            <input type="password" id="setCfSecret" placeholder="Cashfree Secret Key" />
+          </div>
+          <div class="field">
+            <label>Cashfree Environment</label>
+            <select id="setCfEnv">
+              <option value="sandbox">Sandbox (Test)</option>
+              <option value="production">Production (Live)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Change Admin Password (Optional)</label>
+            <input type="password" id="setNewPass" placeholder="Leave blank to keep current" />
+          </div>
+
+          <div class="field form-full" style="display:flex; align-items:center; gap:14px; margin-top:6px;">
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+            <span id="settingsMsg" style="font-size:13px;"></span>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      let token = sessionStorage.getItem('noor_admin_token') || '';
+      let allInvites = [];
+
+      const loginView = document.getElementById('loginView');
+      const dashView = document.getElementById('dashView');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      function esc(s) {
+        return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function loadDashboard() {
+        const res = await fetch('/api/admin/dashboard', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.status === 401) {
+          sessionStorage.removeItem('noor_admin_token');
+          token = '';
+          loginView.hidden = false;
+          dashView.hidden = true;
+          logoutBtn.hidden = true;
+          return;
+        }
+        const data = await res.json();
+        loginView.hidden = true;
+        dashView.hidden = false;
+        logoutBtn.hidden = false;
+
+        document.getElementById('kpiRev').textContent = `₹${data.stats.totalRevenueInr}`;
+        document.getElementById('kpiPaid').textContent = data.stats.paidCount;
+        document.getElementById('kpiDraft').textContent = data.stats.draftCount;
+        document.getElementById('kpiRsvps').textContent = data.stats.totalRsvps;
+
+        allInvites = data.invitations || [];
+        renderTable();
+
+        const s = data.settings || {};
+        document.getElementById('setBrand').value = s.brand_name || '';
+        document.getElementById('setTagline').value = s.brand_tagline || '';
+        document.getElementById('setPrice').value = s.price_inr || '499';
+        document.getElementById('setMrp').value = s.mrp_inr || '1499';
+        document.getElementById('setWa').value = s.owner_whatsapp || '';
+        document.getElementById('setEmail').value = s.support_email || '';
+        document.getElementById('setAddr').value = s.business_address || 'Munger, Bihar, India';
+        document.getElementById('setProvider').value = s.payment_provider || 'demo';
+        document.getElementById('setRzpKey').value = s.razorpay_key_id || '';
+        document.getElementById('setRzpSecret').value = s.razorpay_key_secret || '';
+        document.getElementById('setCfApp').value = s.cashfree_app_id || '';
+        document.getElementById('setCfSecret').value = s.cashfree_secret_key || '';
+        document.getElementById('setCfEnv').value = s.cashfree_env || 'sandbox';
+      }
+
+      function renderTable() {
+        const filter = document.getElementById('filterStatus').value;
+        const q = document.getElementById('searchOrders').value.trim().toLowerCase();
+        const rows = allInvites.filter((inv) => {
+          if (filter === 'customers' && inv.is_demo) return false;
+          if (filter === 'paid' && (inv.is_demo || inv.status !== 'paid')) return false;
+          if (filter === 'draft' && (inv.is_demo || inv.status !== 'draft')) return false;
+          if (q) {
+            const hay = `${inv.slug} ${inv.customer_name} ${inv.customer_phone} ${inv.customer_email} ${inv.payload?.groomName} ${inv.payload?.brideName}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('ordersTbody');
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:26px;">No invitations match this filter yet.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = rows
+          .map((inv) => {
+            const badgeClass = inv.is_demo ? 'badge-demo' : inv.status === 'paid' ? 'badge-paid' : inv.status === 'draft' ? 'badge-draft' : 'badge-disabled';
+            const badgeText = inv.is_demo ? 'Demo' : inv.status;
+            return `
+              <tr>
+                <td>
+                  <strong>${esc(inv.payload?.groomName)} &amp; ${esc(inv.payload?.brideName)}</strong><br/>
+                  <a href="${esc(inv.inviteUrl)}" target="_blank" style="color:var(--sage); font-size:12px;">/i/${esc(inv.slug)} ↗</a>
+                </td>
+                <td>
+                  ${esc(inv.customer_name || '—')}<br/>
+                  <span style="color:var(--muted); font-size:12px;">${esc(inv.customer_phone || inv.customer_email || '')}</span>
+                </td>
+                <td>${esc(inv.theme)}</td>
+                <td>
+                  ₹${Math.round((inv.amount_paise || 0) / 100)}<br/>
+                  <span style="color:var(--muted); font-size:11.5px;">${esc(inv.payment_provider || 'unpaid')}</span>
+                </td>
+                <td><span class="badge ${badgeClass}">${esc(badgeText)}</span></td>
+                <td>${inv.views_count} views · ${inv.rsvp_count} RSVPs</td>
+                <td>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <a class="btn btn-outline btn-sm" href="${esc(inv.manageUrl)}" target="_blank">RSVPs</a>
+                    ${!inv.is_demo && inv.status !== 'paid' ? `<button class="btn btn-primary btn-sm" data-status-id="${inv.id}" data-next="paid">Mark Paid</button>` : ''}
+                    ${!inv.is_demo && inv.status === 'paid' ? `<button class="btn btn-outline btn-sm" data-status-id="${inv.id}" data-next="disabled">Disable</button>` : ''}
+                    ${!inv.is_demo ? `<button class="btn btn-danger btn-sm" data-del-id="${inv.id}">Delete</button>` : ''}
+                  </div>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        tbody.querySelectorAll('[data-status-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            await fetch(`/api/admin/invitations/${btn.dataset.statusId}`, {
+              method: 'PATCH',
+              headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: btn.dataset.next })
+            });
+            loadDashboard();
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Delete this invitation permanently?')) return;
+            await fetch(`/api/admin/invitations/${btn.dataset.delId}`, {
+              method: 'DELETE',
+              headers: { Authorization: `Bearer ${token}` }
+            });
+            loadDashboard();
+          });
+        });
+      }
+
+      document.getElementById('filterStatus').addEventListener('change', renderTable);
+      document.getElementById('searchOrders').addEventListener('input', renderTable);
+      document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('loginErr');
+        errEl.textContent = '';
+        const resp = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: document.getElementById('adminPass').value })
+        });
+        const data = await resp.json();
+        if (!resp.ok) {
+          errEl.textContent = data.error || 'Login failed';
+          return;
+        }
+        token = data.token;
+        sessionStorage.setItem('noor_admin_token', token);
+        loadDashboard();
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('noor_admin_token');
+        token = '';
+        loginView.hidden = false;
+        dashView.hidden = true;
+        logoutBtn.hidden = true;
+      });
+
+      document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('settingsMsg');
+        msg.textContent = 'Saving...';
+        const resp = await fetch('/api/admin/settings', {
+          method: 'PUT',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            brand_name: document.getElementById('setBrand').value,
+            brand_tagline: document.getElementById('setTagline').value,
+            price_inr: document.getElementById('setPrice').value,
+            mrp_inr: document.getElementById('setMrp').value,
+            owner_whatsapp: document.getElementById('setWa').value,
+            support_email: document.getElementById('setEmail').value,
+            business_address: document.getElementById('setAddr').value,
+            payment_provider: document.getElementById('setProvider').value,
+            razorpay_key_id: document.getElementById('setRzpKey').value,
+            razorpay_key_secret: document.getElementById('setRzpSecret').value,
+            cashfree_app_id: document.getElementById('setCfApp').value,
+            cashfree_secret_key: document.getElementById('setCfSecret').value,
+            cashfree_env: document.getElementById('setCfEnv').value,
+            new_admin_password: document.getElementById('setNewPass').value
+          })
+        });
+        if (resp.ok) {
+          msg.textContent = '✓ Settings saved & applied immediately!';
+          msg.style.color = '#2f7a4b';
+          document.getElementById('setNewPass').value = '';
+        } else {
+          msg.textContent = 'Error saving settings.';
+          msg.style.color = '#b53a3a';
+        }
+      });
+
+      if (token) loadDashboard();
+    })();
+  </script>
+</body>
+</html>
