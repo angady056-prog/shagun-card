@@ -1,0 +1,13 @@
+{
+  "name": "noorvows-wedding-invite-studio",
+  "version": "1.0.0",
+  "description": "Self-serve luxury interactive wedding invitation studio with Razorpay/Cashfree payments, instant shareable links, RSVP tracking, and admin panel.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

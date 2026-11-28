@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: shagun-card
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node src/server.js"
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: BRAND_NAME
+        value: Shagun Card
+      - key: PRICE_INR
+        value: "499"
+      - key: OWNER_WHATSAPP
+        value: "918540061778"
+      - key: SUPPORT_EMAIL
+        value: angady056@gmail.com
+      - key: BUSINESS_ADDRESS
+        value: Munger, Bihar, India
+      - key: PAYMENT_PROVIDER
+        value: demo
+      - key: ADMIN_PASSWORD
+        value: shagun2026

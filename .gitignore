@@ -1,0 +1,8 @@
+.env
+data/invitations.db
+data/invitations.db-shm
+data/invitations.db-wal
+data/uploads/*
+!data/uploads/.gitkeep
+node_modules/
+.DS_Store
