@@ -19,6 +19,8 @@ services:
       - key: BUSINESS_ADDRESS
         value: Munger, Bihar, India
       - key: PAYMENT_PROVIDER
-        value: demo
+        value: razorpay_me
+      - key: RAZORPAY_ME_URL
+        value: https://razorpay.me/@angadkumar4512
       - key: ADMIN_PASSWORD
         value: shagun2026
